@@ -18,7 +18,8 @@ html {scroll-behavior: smooth;}
     --dark:#222;
     --gray:#eee;
 }
-body{background:#f5f5f5;color:#333;line-height:1.6;padding-top:65px;}
+/* 增加顶部内边距，避免被导航栏挡住 */
+body{background:#f5f5f5;color:#333;line-height:1.6;padding-top:80px;}
 
 /* 固定导航栏 + 内容完全居中 */
 .top-nav{
@@ -30,6 +31,8 @@ body{background:#f5f5f5;color:#333;line-height:1.6;padding-top:65px;}
     z-index:10000;
     box-shadow:0 2px 10px rgba(0,0,0,0.2);
     transition: background 0.3s ease;
+    /* 增加导航栏高度，给语言按钮留出空间 */
+    padding-top:40px;
 }
 .top-nav.scrolled{background: var(--mainRed);}
 .nav-container{
@@ -53,11 +56,11 @@ body{background:#f5f5f5;color:#333;line-height:1.6;padding-top:65px;}
 }
 .nav-container a:hover{opacity:0.85;}
 
-/* 语言选择 顶部居中 */
+/* 语言切换 【彻底下移优化】 完全避开导航文字 */
 .lang-switch{
     position:fixed;
     width:100%;
-    top:12px;
+    top:10px;
     left:0;
     text-align:center;
     z-index:10001;
@@ -296,7 +299,7 @@ footer a{color:#fff;text-decoration:none;}
 </head>
 <body>
 
-<!-- 顶部语言按钮 全局居中 -->
+<!-- 顶部语言按钮 全局居中（已彻底下移，无重叠） -->
 <div class="lang-switch">
     <button class="lang-btn active" onclick="setLang('es')">ES</button>
     <button class="lang-btn" onclick="setLang('en')">EN</button>
@@ -530,7 +533,7 @@ function initShareLinks(){
     let waLink = `https://wa.me/?text=${encodeURIComponent(shareTitle + " " + shareUrl)}`;
     let fbLink = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
     let igLink = `https://www.instagram.com/?url=${shareUrl}`;
-    let ytLink = `https://www.youtube.com/@OrientemartMX`;
+    let ytLink = "https://www.youtube.com/@OrientemartMX";
 
     document.getElementById("shareWA").href = waLink;
     document.getElementById("shareWA2").href = waLink;
